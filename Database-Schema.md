@@ -61,7 +61,7 @@ stars         | int           | not null
 ------------- | ------------- | -------------
 id            | int           | not null, primary key
 toyId         | int           | not null
-url           | int           | not null
+url           | varchar       | not null
 
 * `toyId` references `toys` Table
 
