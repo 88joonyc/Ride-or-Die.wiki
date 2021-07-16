@@ -18,12 +18,11 @@ hashedPassword | varchar       | not null
  Column Name  |   Data Type   |    Details 
 ------------- | ------------- | -------------
 id            | int           | not null, primary key
-toyId         | text          | not null
-userId        | varchar       | 
-startDate     | int           | 
-endDate       | int           | not null
+toyId         | int           | not null
+userId        | int           | not null
+startDate     | datetime      | not null
+endDate       | datetime      | not null
 
-* `tagsId` references `tags` Table
 * `toyId` references `toys` Table
 * `userId` references `users` Table
 
@@ -32,14 +31,13 @@ endDate       | int           | not null
  Column Name  |   Data Type   |    Details 
 ------------- | ------------- | -------------
 id            | int           | not null, primary key
-userId        | varchar       | not null
-description   | varchar       | not null
-make          | int           | not null
-model         | int           | not null
-type          | int           | not null
+userId        | int           | not null
+description   | varchar       | 
+make          | varchar       | not null
+model         | varchar       | not null
+type          | varchar       | not null
 level         | int           | not null
-price         | int           | not null
-reviews       | int           | not null
+price         | int           | not null 
 
 * `userId` references `users` Table
 
@@ -48,31 +46,32 @@ reviews       | int           | not null
  Column Name  |   Data Type   |    Details 
 ------------- | ------------- | -------------
 id            | int           | not null, primary key
-description   | varchar       | not null
 userId        | int           | not null
-commentLikes  | int           | not null
-postId        | int           | not null
+toyId         | int           | not null
+review        | varchar       | 
+stars         | int           | not null
 
 * `userId` references `users` Table
+* `toyId` references `toys` Table
 
 ## images
 
  Column Name  |   Data Type   |    Details 
 ------------- | ------------- | -------------
 id            | int           | not null, primary key
-id            | int           | not null, primary key
-id            | int           | not null, primary key
-name          | varchar       | not null, unique 
+toyId         | int           | not null
+url           | int           | not null
 
-* `postId` references `posts` Table
+* `toyId` references `toys` Table
 
-## manyTags
+## hearts
 
  Column Name  |   Data Type   |    Details 
 ------------- | ------------- | -------------
 id            | int           | not null, primary key
-tagId         | int           | not null 
-postId        | int           | not null
+userId        | int           | not null
+toyId         | int           | not null
 
-* `postId` references `posts` Table
-* `tagId` references `users` Table
+* `userId` references `users` Table
+* `toyId` references `toys` Table
+
