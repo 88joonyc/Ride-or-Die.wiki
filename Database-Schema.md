@@ -34,6 +34,7 @@ endDate       | datetime      | not null
 id            | int           | not null, primary key
 userId        | int           | not null
 description   | varchar       | 
+year          | int           | not null
 make          | varchar       | not null
 model         | varchar       | not null
 type          | varchar       | not null
